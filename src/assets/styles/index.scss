@@ -1,0 +1,124 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'normalize';
+
+body {
+  font-family: $font-family-sans;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background-color: $color-background;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 $spacing-4 0;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+h1 {
+  font-size: $font-size-3xl;
+}
+
+h2 {
+  font-size: $font-size-2xl;
+}
+
+h3 {
+  font-size: $font-size-xl;
+}
+
+h4 {
+  font-size: $font-size-lg;
+}
+
+h5 {
+  font-size: $font-size-base;
+}
+
+h6 {
+  font-size: $font-size-sm;
+}
+
+p {
+  margin: 0 0 $spacing-4 0;
+  color: $color-text-primary;
+}
+
+a {
+  color: $color-primary;
+  transition: $transition-colors;
+
+  &:hover {
+    color: $color-primary-dark;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  transition: $transition-all;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+input,
+textarea,
+select {
+  border: $border-width solid $color-border;
+  border-radius: $border-radius;
+  padding: $spacing-2 $spacing-3;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  background-color: $color-background;
+  color: $color-text-primary;
+  transition: $transition-colors;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+}
+
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $spacing-4;
+  padding-right: $spacing-4;
+
+  @include to(sm) {
+    max-width: $container-sm;
+  }
+
+  @include to(md) {
+    max-width: $container-md;
+  }
+
+  @include to(lg) {
+    max-width: $container-lg;
+  }
+
+  @include to(xl) {
+    max-width: $container-xl;
+  }
+}

@@ -1,0 +1,5 @@
+@use 'mixins';
+
+$spacing-2: mixins.rem(8);
+$spacing-3: mixins.rem(12);
+$spacing-4: mixins.rem(16);

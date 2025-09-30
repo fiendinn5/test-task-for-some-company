@@ -1,0 +1,5 @@
+@use 'mixins';
+
+$border-width: 1px;
+
+$border-radius: mixins.rem(4);

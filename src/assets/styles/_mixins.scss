@@ -1,0 +1,45 @@
+@use 'sass:math';
+@use 'sass:map';
+@use 'layout';
+
+$breakpoints: (
+  sm: layout.$breakpoint-sm,
+  md: layout.$breakpoint-md,
+  lg: layout.$breakpoint-lg,
+  xl: layout.$breakpoint-xl,
+);
+
+@mixin from($size) {
+  @if map.has-key($breakpoints, $size) {
+    @media (max-width: calc(#{map.get($breakpoints, $size)} - 1px)) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$size}` не найден в карте breakpoints. Доступные: #{map.keys($breakpoints)}";
+  }
+}
+
+@mixin to($size) {
+  @if map.has-key($breakpoints, $size) {
+    @media (min-width: map.get($breakpoints, $size)) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$size}` не найден в карте breakpoints. Доступные: #{map.keys($breakpoints)}";
+  }
+}
+
+@function strip-unit($number) {
+  @if type-of($number) == 'number' and not math.is-unitless($number) {
+    @return math.div($number, ($number * 0 + 1));
+  }
+  @return $number;
+}
+
+@function rem($pixels, $base-font-size: 16) {
+  @if math.is-unitless($pixels) {
+    @return #{math.div($pixels, $base-font-size)}rem;
+  } @else {
+    @return #{math.div(strip-unit($pixels), $base-font-size)}rem;
+  }
+}

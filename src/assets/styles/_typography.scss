@@ -1,0 +1,25 @@
+@use 'mixins';
+
+$font-size-sm: mixins.rem(14);
+$font-size-base: mixins.rem(16);
+$font-size-lg: mixins.rem(18);
+$font-size-xl: mixins.rem(20);
+$font-size-2xl: mixins.rem(24);
+$font-size-3xl: mixins.rem(30);
+
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+
+$font-family-sans:
+  'Montserrat',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  Helvetica,
+  Arial,
+  sans-serif,
+  'Apple Color Emoji',
+  'Segoe UI Emoji';
+
+$font-weight-semibold: 600;
